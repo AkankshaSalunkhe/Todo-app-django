@@ -1,0 +1,17 @@
+{% extends "app.html" %}
+
+{% block content %}
+
+<div class="container" style="background:grey; color:white">
+    <h1 class="my-4">
+        Dashboard: {{ request.user.username }}
+    </h1>
+
+    <a href="{% url "logout" %}" class="btn btn-dark">Logout</a>
+</div>
+
+
+{% include "home.html" %}
+
+
+{% endblock content %}

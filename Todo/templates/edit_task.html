@@ -1,0 +1,18 @@
+{% extends "app.html" %}
+
+{% block content %}
+
+<div class="container">
+    <h3 class="pt-3 pb-5 text-center"> Django TODO App -Edit Task</h3>
+    <form action="{% url 'edit_task' get_task.pk  %}" method="post" style="width: 500px; margin:auto;">
+        {% csrf_token %}
+        <div class="form-group">
+            <span class="display: flex;">
+                <input type="text" name="task" class="form-control" placeholder"Add a task" value="{{ get_task.task }}" required/>
+                <button type="submit" class="btn btn-primary" style="width: 200px;"><i class="fa fa-plus"></i> Update </button>
+            </span>
+        </div>
+    </form>
+</div>
+
+{% endblock content %}
